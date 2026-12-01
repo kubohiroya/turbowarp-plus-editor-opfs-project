@@ -48,7 +48,7 @@
     "prepublishOnly": "npm run typecheck && npm test"
   },
   "dependencies": {
-    "@kubohiroya/sb3-toolchain": "^0.33.4",
+    "@kubohiroya/sb3-toolchain": "^0.34.1",
     "isomorphic-git": "^1.44.15"
   },
   "devDependencies": {
