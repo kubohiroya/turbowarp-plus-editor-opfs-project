@@ -71,7 +71,13 @@ jobs:
           set -euo pipefail
           name="$(node -p "require('./package.json').name")"
           version="$(node -p "require('./package.json').version")"
-          latest="$(npm view "$name" dist-tags.latest --prefer-online)"
+          # npm may take minutes to serve a new version ("Your package is being processed"),
+          # so wait up to 10 minutes for latest to reach it, as the family's other releases do.
+          for attempt in $(seq 1 60); do
+            latest="$(npm view "$name" dist-tags.latest --prefer-online 2> /dev/null || true)"
+            [ "$latest" = "$version" ] && break
+            sleep 10
+          done
           test "$latest" = "$version"
           next="$(npm view "$name" dist-tags.next --prefer-online)"
           if [ -n "$next" ]; then
