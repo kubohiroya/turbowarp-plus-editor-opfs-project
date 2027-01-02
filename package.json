@@ -52,6 +52,7 @@
     "isomorphic-git": "^1.44.15"
   },
   "devDependencies": {
+    "@kubohiroya/turbowarp-plus-editor-project-folder": "0.28.8",
     "@types/node": "^26.6.6",
     "fflate": "^0.8.3",
     "typescript": "^7.0.2"
